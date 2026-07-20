@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#16110D" />
+<title><%= title %> — SATTVA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#16110D; --bg-2:#1C1610; --card:#211A13; --card-hi:#2A2118;
+  --line:rgba(237,228,215,.10); --line-soft:rgba(237,228,215,.06);
+  --text:#EDE4D7; --muted:#A5947F; --brass:#C9A15C; --brass-hi:#E7CD95;
+  --ink:#171208; --radius:18px;
+  --ff-display:"Marcellus", Georgia, serif; --ff-body:"Karla", system-ui, sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  background:var(--bg); color:var(--text); font-family:var(--ff-body);
+  min-height:100vh; display:grid; place-items:center; padding:2rem;
+  -webkit-font-smoothing:antialiased; text-align:center;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(201,161,92,.07), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(209,96,60,.05), transparent 60%);
+}
+.card{ position:relative; z-index:1; max-width:32rem; }
+.om{ font-size:2.4rem; color:var(--brass); }
+.code{
+  font-family:var(--ff-display); font-size:clamp(3.5rem,12vw,6rem);
+  line-height:1; letter-spacing:.04em; margin:.6rem 0 .2rem;
+}
+h1{ font-family:var(--ff-display); font-weight:400; font-size:1.6rem; margin-bottom:.8rem; }
+p{ color:var(--muted); font-size:.98rem; max-width:34ch; margin:0 auto 2rem; }
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:var(--brass); color:var(--ink);
+  padding:.8rem 1.6rem; border-radius:999px; font-weight:600; font-size:.92rem;
+  transition:background .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn:hover{ background:var(--brass-hi); box-shadow:0 10px 26px -10px rgba(201,161,92,.5); }
+a{ text-decoration:none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="om">ॐ</div>
+    <div class="code">404</div>
+    <h1>Nothing here</h1>
+    <p>The piece you're looking for has moved on or never existed. Let's find you something that has.</p>
+    <a class="btn" href="/">← Back to the collection</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title><%= title %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#16110D; --bg-2:#1C1610; --card:#211A13; --card-hi:#2A2118;
+  --line:rgba(237,228,215,.10); --line-soft:rgba(237,228,215,.06);
+  --text:#EDE4D7; --muted:#A5947F; --brass:#C9A15C; --brass-hi:#E7CD95;
+  --sindoor:#D1603C; --ink:#171208; --radius:16px;
+  --ff-display:"Marcellus", Georgia, serif; --ff-body:"Karla", system-ui, sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+body{ background:var(--bg); color:var(--text); font-family:var(--ff-body); line-height:1.55; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-decoration:none; }
+img{ display:block; max-width:100%; }
+button{ font:inherit; cursor:pointer; border:0; background:none; color:inherit; }
+.wrap{ width:min(820px, 92%); margin-inline:auto; }
+
+.top{ border-bottom:1px solid var(--line-soft); background:rgba(28,22,16,.7); }
+.top-inner{ display:flex; align-items:center; justify-content:space-between; padding-block:1rem; }
+.brand{ font-family:var(--ff-display); letter-spacing:.2em; font-size:1.15rem; }
+.brand .om{ color:var(--brass); }
+.back{ font-size:.85rem; color:var(--muted); }
+.back:hover{ color:var(--brass-hi); }
+
+h1{ font-family:var(--ff-display); font-weight:400; font-size:1.8rem; margin:2rem 0 .3rem; }
+.sub{ color:var(--muted); font-size:.9rem; margin-bottom:1.6rem; }
+
+.error{ background:rgba(209,96,60,.14); border:1px solid rgba(209,96,60,.5); color:#f0b6a4; padding:.75rem 1rem; border-radius:10px; margin-bottom:1.4rem; font-size:.9rem; }
+
+.panel{ background:linear-gradient(180deg, var(--card-hi), var(--card)); border:1px solid var(--line-soft); border-radius:var(--radius); padding:1.6rem; margin-bottom:2rem; }
+.panel h2{ font-family:var(--ff-display); font-weight:400; font-size:1.15rem; margin-bottom:1.1rem; color:var(--brass-hi); }
+
+.grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
+.field{ display:flex; flex-direction:column; }
+.field.full{ grid-column:1 / -1; }
+label{ font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:.4rem; }
+label .req{ color:var(--sindoor); }
+input[type=text], input[type=number], input[type=url], select, textarea{
+  font:inherit; color:var(--text); background:var(--bg-2);
+  border:1px solid var(--line); border-radius:10px; padding:.65rem .8rem; width:100%;
+  transition:border-color .2s var(--ease);
+}
+input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--brass); }
+textarea{ resize:vertical; min-height:90px; line-height:1.5; }
+.hint{ font-size:.75rem; color:var(--muted); margin-top:.35rem; }
+
+input[type=file]{ width:100%; font-size:.85rem; color:var(--muted); padding:.6rem; border:1px dashed var(--line); border-radius:10px; background:var(--bg-2); }
+input[type=file]::file-selector-button{ font:inherit; margin-right:.8rem; padding:.45rem .9rem; border-radius:8px; border:0; background:var(--card-hi); color:var(--text); cursor:pointer; }
+
+.existing{ display:grid; grid-template-columns:repeat(auto-fill, minmax(96px,1fr)); gap:.7rem; margin-bottom:1.1rem; }
+.exi{ position:relative; border:1px solid var(--line-soft); border-radius:10px; overflow:hidden; }
+.exi img{ width:100%; aspect-ratio:1/1; object-fit:cover; }
+.exi label{ position:absolute; inset:auto 0 0 0; margin:0; display:flex; align-items:center; gap:.35rem; justify-content:center; padding:.3rem; background:rgba(22,17,13,.82); font-size:.68rem; text-transform:none; letter-spacing:0; color:var(--text); cursor:pointer; }
+.exi input{ accent-color:var(--brass); }
+
+.btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.5rem; border-radius:10px; font-weight:600; font-size:.9rem; transition:all .2s var(--ease); }
+.btn-brass{ background:var(--brass); color:var(--ink); }
+.btn-brass:hover{ background:var(--brass-hi); }
+.btn-ghost{ border:1px solid var(--line); color:var(--text); }
+.btn-ghost:hover{ border-color:var(--brass); color:var(--brass-hi); }
+.actions{ display:flex; gap:.8rem; align-items:center; }
+
+@media (max-width:620px){ .grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<%
+  const p = product || {};
+  const isEdit = !!(product && product.slug);
+  const action = isEdit ? `/admin/products/${p.slug}` : "/admin/products";
+  const cats = ["rudraksha", "stones", "karungali"];
+  const types = ["band", "mala"];
+  const specsText = (p.specs || []).map((s) => `${s[0]} | ${s[1]}`).join("\n");
+  const highlightsText = (p.highlights || []).join("\n");
+  const v = (x) => (x === undefined || x === null ? "" : x);
+%>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <span class="brand">SATTVA <span class="om">ॐ</span></span>
+    <a class="back" href="/admin">← Back to admin</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1><%= isEdit ? "Edit product" : "New product" %></h1>
+  <p class="sub"><%= isEdit ? p.name : "Add a new piece to the collection." %></p>
+
+  <% if (error) { %><div class="error"><%= error %></div><% } %>
+
+  <form action="<%= action %>" method="post" enctype="multipart/form-data">
+
+    <div class="panel">
+      <h2>Basics</h2>
+      <div class="grid">
+        <div class="field full">
+          <label for="name">Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" value="<%= v(p.name) %>" required />
+        </div>
+        <div class="field">
+          <label for="cat">Category</label>
+          <select id="cat" name="cat">
+            <% cats.forEach(function(c){ %>
+              <option value="<%= c %>" <%= p.cat === c ? "selected" : "" %>><%= c %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <% types.forEach(function(t){ %>
+              <option value="<%= t %>" <%= p.type === t ? "selected" : "" %>><%= t %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="purpose">Purpose <span class="hint">(e.g. Peace, Wealth)</span></label>
+          <input type="text" id="purpose" name="purpose" value="<%= v(p.purpose) %>" />
+        </div>
+        <div class="field">
+          <label for="tag">Tag <span class="hint">(e.g. Bestseller, New)</span></label>
+          <input type="text" id="tag" name="tag" value="<%= v(p.tag) %>" />
+        </div>
+        <div class="field full">
+          <label for="link">Buy link (Flipkart / store URL)</label>
+          <input type="url" id="link" name="link" value="<%= v(p.link) %>" placeholder="https://…" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Pricing & rating</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="price">Price (₹)</label>
+          <input type="number" id="price" name="price" min="0" step="1" value="<%= v(p.price) %>" />
+        </div>
+        <div class="field">
+          <label for="mrp">MRP (₹)</label>
+          <input type="number" id="mrp" name="mrp" min="0" step="1" value="<%= v(p.mrp) %>" />
+        </div>
+        <div class="field">
+          <label for="rating">Rating (0–5)</label>
+          <input type="number" id="rating" name="rating" min="0" max="5" step="0.1" value="<%= v(p.rating) %>" />
+        </div>
+        <div class="field">
+          <label for="reviews">Review count</label>
+          <input type="number" id="reviews" name="reviews" min="0" step="1" value="<%= v(p.reviews) %>" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Details</h2>
+      <div class="grid">
+        <div class="field full">
+          <label for="desc">Description</label>
+          <textarea id="desc" name="desc"><%= v(p.desc) %></textarea>
+        </div>
+        <div class="field full">
+          <label for="highlights">Highlights</label>
+          <textarea id="highlights" name="highlights" placeholder="One per line"><%= highlightsText %></textarea>
+          <p class="hint">One highlight per line.</p>
+        </div>
+        <div class="field full">
+          <label for="specs">Specs</label>
+          <textarea id="specs" name="specs" placeholder="Label | Value"><%= specsText %></textarea>
+          <p class="hint">One per line, as <code>Label | Value</code> — e.g. <code>Bead size | 8 mm</code></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Images <span style="font-size:.8rem;color:var(--muted)">(up to 5)</span></h2>
+
+      <% if (isEdit && (p.images || []).length) { %>
+        <label>Current images — untick to remove</label>
+        <div class="existing">
+          <% p.images.forEach(function(src, i){ %>
+            <div class="exi">
+              <img src="<%= src %>" alt="image <%= i + 1 %>" />
+              <label><input type="checkbox" name="keepImages" value="<%= src %>" checked /> keep</label>
+            </div>
+          <% }); %>
+        </div>
+      <% } %>
+
+      <div class="field">
+        <label for="images"><%= isEdit ? "Add more images" : "Upload images" %> <% if (!isEdit) { %><span class="req">*</span><% } %></label>
+        <input type="file" id="images" name="images" accept="image/*" multiple />
+        <p class="hint">The first image (kept or uploaded) is used as the card cover and default detail image. Max 5 total.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-brass" type="submit"><%= isEdit ? "Save changes" : "Create product" %></button>
+      <a class="btn btn-ghost" href="/admin">Cancel</a>
+    </div>
+  </form>
+
+  <div style="height:3rem"></div>
+</main>
+</body>
+</html>
